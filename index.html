@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Modern Markdown Editor</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Fira+Code:wght@400;600&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="stylesheet" href="style.css" />
+	</head>
+	<body>
+		<div class="app" id="app">
+			<header class="header">
+				<div class="brand">
+					<img
+						class="logo"
+						src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64' fill='none'><rect width='64' height='64' rx='16' fill='%23E6603C'/><path d='M18 20h28v4H18zM18 30h20v4H18zM18 40h14v4H18z' fill='white'/></svg>"
+						alt="Markdown Editor logo"
+					/>
+					<div>
+						<h1>Markdown Editor</h1>
+						<p>Write on the left, preview instantly on the right.</p>
+					</div>
+				</div>
+				<div class="actions">
+					<button class="button" id="themeToggle" type="button">Theme</button>
+					<button class="button" id="splitToggle" type="button">Split</button>
+					<button class="button" id="fullscreenBtn" type="button">Fullscreen</button>
+					<button class="button" id="downloadBtn" type="button">Download</button>
+					<button class="button" id="copyHtmlBtn" type="button">Copy HTML</button>
+					<button class="button" id="clearBtn" type="button">Clear</button>
+				</div>
+			</header>
+
+			<section class="hero" aria-label="Editor highlight">
+				<img
+					class="hero-image"
+					src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='680' height='220' viewBox='0 0 680 220'><rect width='680' height='220' rx='24' fill='%23F4E7DE'/><rect x='36' y='38' width='260' height='144' rx='16' fill='white'/><rect x='60' y='66' width='210' height='12' rx='6' fill='%23E6603C'/><rect x='60' y='90' width='180' height='10' rx='5' fill='%23C9B7A8'/><rect x='60' y='110' width='140' height='10' rx='5' fill='%23C9B7A8'/><rect x='60' y='130' width='200' height='10' rx='5' fill='%23C9B7A8'/><rect x='320' y='38' width='324' height='144' rx='16' fill='white'/><rect x='344' y='66' width='250' height='10' rx='5' fill='%232C7A7B'/><rect x='344' y='86' width='220' height='10' rx='5' fill='%23C9B7A8'/><rect x='344' y='106' width='260' height='10' rx='5' fill='%23C9B7A8'/><rect x='344' y='126' width='190' height='10' rx='5' fill='%23C9B7A8'/></svg>"
+					alt="Split view illustration"
+				/>
+				<div class="hero-copy">
+					<h2>Craft clean docs faster</h2>
+					<p>Live preview, autosave, and export tools keep everything in one workspace.</p>
+				</div>
+			</section>
+
+			<div class="toolbar" role="toolbar" aria-label="Formatting toolbar">
+				<button type="button" id="boldBtn">Bold</button>
+				<button type="button" id="italicBtn">Italic</button>
+				<button type="button" id="headingBtn">Heading</button>
+				<button type="button" id="linkBtn">Link</button>
+				<button type="button" id="imageBtn">Image</button>
+				<button type="button" id="codeBtn">Code</button>
+				<button type="button" id="quoteBtn">Quote</button>
+				<button type="button" id="listBtn">List</button>
+				<button type="button" id="tableBtn">Table</button>
+			</div>
+
+			<main class="main">
+				<section class="panel">
+					<header>
+						<span>Editor</span>
+						<span class="meta">Words: <strong id="wordCount">0</strong> | Chars: <strong id="charCount">0</strong></span>
+					</header>
+					<div class="editor-area">
+						<div
+							id="editor"
+							class="editor"
+							contenteditable="true"
+							spellcheck="false"
+							data-placeholder="Start writing..."
+						></div>
+					</div>
+				</section>
+
+				<section class="panel">
+					<header>
+						<span>Preview</span>
+						<span class="meta">Live rendering</span>
+					</header>
+					<div class="preview-area" id="preview"></div>
+				</section>
+			</main>
+
+			<footer class="footer">
+				<div class="status">
+					<span class="status-dot"></span>
+					<span id="statusText">All changes saved</span>
+				</div>
+				<span>Auto-save enabled</span>
+			</footer>
+		</div>
+
+		<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+		<script src="script.js"></script>
+	</body>
+</html>
